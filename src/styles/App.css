@@ -1,0 +1,612 @@
+/* Main Layout */
+.app-container {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background: var(--gradient-pink-mist);
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    gap: 1rem;
+}
+
+.app-header {
+    flex: 0 0 auto;
+    text-align: center;
+    margin-bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+.logo h1 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+.tagline {
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Main Layout - Grid Update */
+.main-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 2rem;
+    max-width: 100%;
+    margin: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+.sidebar-panel {
+    background: rgba(255, 255, 255, 0.4);
+    border-right: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 2rem;
+    /* Increased padding for smoothness */
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.canvas-area {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-right: 1rem;
+    overflow: hidden;
+}
+
+.canvas-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    overflow: hidden;
+    position: relative;
+    min-height: 0;
+}
+
+.toolbar {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.8rem;
+    background: rgba(255, 255, 255, 0.6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    align-items: center;
+}
+
+.tool-btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--soft-charcoal);
+    transition: var(--transition-fast);
+}
+
+.tool-btn:hover {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.tool-btn.active {
+    background: var(--rose-gold);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(183, 110, 121, 0.4);
+}
+
+.spacer {
+    flex: 1;
+}
+
+.animation-container {
+    height: 140px;
+    /* Fixed height for animation strip */
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    overflow-x: auto;
+    /* Allow horizontal scroll if needed */
+}
+
+/* Override existing glass-card margins if inside grid */
+.sidebar-panel .glass-card {
+    box-shadow: none;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-panel .glass-card:hover {
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+.canvas-wrapper.glass-card {
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* Important for preventing canvas overflow */
+}
+
+/* Adjust Animation Selector to be horizontal strip */
+.animation-container .anim-selector-container {
+    display: flex;
+    flex-direction: row;
+    /* Horizontal */
+    gap: 1rem;
+    width: 100%;
+    align-items: center;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+}
+
+.animation-container .section-title {
+    display: none;
+    /* Hide title in bottom bar to save space */
+}
+
+.animation-container .anim-grid {
+    display: flex;
+    grid-template-columns: none;
+    gap: 1rem;
+    flex: 1;
+    padding-bottom: 0.5rem;
+    /* Scrollbar space */
+    overflow-x: auto;
+}
+
+.animation-container .anim-card {
+    min-width: 100px;
+    height: 90px;
+}
+
+.animation-container .anim-controls {
+    min-width: 150px;
+    border-left: 1px solid rgba(0, 0, 0, 0.1);
+    padding-left: 1rem;
+}
+
+@media (max-width: 1024px) {
+    .main-content {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+    }
+
+    .animation-container {
+        height: auto;
+        flex-wrap: wrap;
+    }
+}
+
+/* Glass Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    transition: var(--transition-medium);
+}
+
+.glass-card:hover {
+    /* Reduced hover effect (no transform, subtle change) */
+    box-shadow: var(--shadow-hover);
+    background: rgba(255, 255, 255, 0.50);
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-rose);
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid rgba(183, 110, 121, 0.1);
+    padding-bottom: 0.5rem;
+}
+
+.icon-mr {
+    margin-right: 0.5rem;
+    color: var(--rose-gold);
+}
+
+/* Controls */
+.control-group {
+    margin-bottom: 1.2rem;
+}
+
+.control-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.control-group.half {
+    flex: 1;
+}
+
+.control-group.flex-grow {
+    flex: 1;
+}
+
+label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--warm-gray);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Inputs */
+.text-input {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.6);
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+    transition: var(--transition-fast);
+    color: var(--soft-charcoal);
+}
+
+.text-input:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--soft-pink);
+    box-shadow: 0 0 0 4px rgba(255, 229, 236, 0.5);
+}
+
+.font-select {
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+/* Sliders */
+.slider {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--lavender-mist);
+    outline: none;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--rose-gold);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    box-shadow: 0 2px 6px rgba(183, 110, 121, 0.4);
+}
+
+.slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+/* Alignment Toggles */
+.toggle-group {
+    display: flex;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-md);
+    padding: 4px;
+    gap: 4px;
+}
+
+.toggle-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 0.5rem;
+    border-radius: var(--radius-sm);
+    color: var(--warm-gray);
+    transition: var(--transition-fast);
+}
+
+.toggle-btn.active {
+    background: #fff;
+    color: var(--dark-rose);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Color Picker Trigger */
+.color-trigger-wrapper {
+    position: relative;
+}
+
+.color-preview {
+    width: 100%;
+    height: 42px;
+    border-radius: var(--radius-md);
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}
+
+.popover {
+    position: absolute;
+    z-index: 100;
+    top: 50px;
+    left: 0;
+}
+
+.cover {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+/* Animation Grid */
+.anim-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.anim-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    gap: 0.5rem;
+    color: var(--soft-charcoal);
+}
+
+.anim-card:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: translateY(-2px);
+}
+
+.anim-card.active {
+    background: #fff;
+    border-color: var(--rose-gold);
+    color: var(--dark-rose);
+    box-shadow: 0 4px 12px rgba(183, 110, 121, 0.2);
+}
+
+.anim-icon {
+    opacity: 0.8;
+}
+
+/* Preview Canvas */
+.canvas-wrapper {
+    position: relative;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    /* Canvas background white for now */
+    /* Or transparent if we want app bg to show through, but canvas export needs handled */
+    background: radial-gradient(circle at center, #fff 0%, #FFFBF5 100%);
+    min-height: 500px;
+}
+
+.preview-canvas {
+    max-width: 100%;
+    height: auto;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+.preview-footer {
+    text-align: center;
+    color: var(--warm-gray);
+    font-size: 0.9rem;
+    margin-top: 1rem;
+}
+
+/* Gif Generator */
+.gif-generator-container {
+    margin-top: 2rem;
+}
+
+.generate-btn {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--rose-gold) 0%, var(--soft-coral) 100%);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    transition: var(--transition-medium);
+    box-shadow: 0 10px 20px rgba(183, 110, 121, 0.4);
+}
+
+.generate-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(183, 110, 121, 0.5);
+    filter: brightness(1.1);
+}
+
+.generate-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 2rem;
+    max-width: 90vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.gif-preview-img {
+    max-width: 100%;
+    max-height: 60vh;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-hover);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Header Controls */
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.premium-btn-small {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+    color: #fff;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255, 215, 0, 0.4);
+    transition: var(--transition-medium);
+}
+
+.premium-btn-small:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 215, 0, 0.6);
+}
+
+.trial-badge {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-full);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--dark-rose);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--rose-gold);
+}
+
+.pulse {
+    animation: pulse-soft 2s infinite;
+}
+
+@keyframes pulse-soft {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 179, 193, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(255, 179, 193, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 179, 193, 0);
+    }
+}
+
+/* Season Badge */
+.season-badge {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* Foggy Glass Effect for Canvas Wrapper */
+.foggy-glass {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* Canvas container handles overflow, canvas is fixed size inside */
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}

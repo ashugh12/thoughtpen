@@ -1,0 +1,62 @@
+:root {
+    /* Primary Colors */
+    --soft-pink: #FFC2D1;
+    --blush-rose: #FF8FA3;
+    --dusty-rose: #C28498;
+    --lavender-mist: #E0C3FC;
+    --cream-white: #FFF0F3;
+
+    /* Accent Colors */
+    --rose-gold: #C9184A;
+    --soft-coral: #FF5D8F;
+    --pearl-white: #FFFFFF;
+    --champagne: #FFCCD5;
+    --mauve: #A4133C;
+
+    /* Text Colors */
+    --dark-rose: #590D22;
+    --soft-charcoal: #4A4A4A;
+    --warm-gray: #800F2F;
+
+    /* Gradients */
+    --gradient-pink-mist: linear-gradient(135deg, #FFC2D1 0%, #E0C3FC 100%);
+    --gradient-blush: linear-gradient(135deg, #FF8FA3 0%, #FFC2D1 100%);
+    --gradient-pearl: linear-gradient(135deg, #FFFFFF 0%, #FFF0F3 100%);
+    --gradient-dusty: linear-gradient(135deg, #C28498 0%, #FFCCD5 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 10px 30px rgba(255, 179, 193, 0.2);
+    --shadow-hover: 0 15px 35px rgba(255, 179, 193, 0.3);
+    --shadow-card: 0 8px 32px 0 rgba(183, 110, 121, 0.15);
+
+    /* Radius */
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --radius-full: 9999px;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-medium: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+body {
+    background-color: var(--cream-white);
+    color: var(--soft-charcoal);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.romantic-font-1 {
+    font-family: 'Dancing Script', cursive;
+}
+
+.romantic-font-2 {
+    font-family: 'Great Vibes', cursive;
+}
+
+.romantic-font-3 {
+    font-family: 'Playfair Display', serif;
+}
