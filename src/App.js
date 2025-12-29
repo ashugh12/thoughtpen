@@ -9,7 +9,7 @@ import { getCurrentSeason } from './utils/seasonManager';
 import premiumManager from './utils/premiumManager';
 import { handlePaste, handleDrop } from './utils/imageHandler';
 import { saveSession, loadSession, rehydrateImages } from './utils/sessionStorage';
-
+import { Analytics } from "@vercel/analytics/react"
 const DEFAULT_TEXT = "Love is not about\nhow many days, months,\nor years you have been together.\nIt's about how much\nyou love each other_";
 
 function App() {
@@ -322,6 +322,7 @@ function App() {
           </div>
         </div>
       </main>
+      <Analytics />
     </div>
   );
 }
